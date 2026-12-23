@@ -233,54 +233,61 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
 import logging
+from pathlib import Path
 from logging.handlers import RotatingFileHandler
 from price_automation.logFomatter import CustomJsonFormatter
 
+# Create the logs directory if it does not exist
+LOG_DIR = Path(BASE_DIR) / "logs"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
 if not logging.getLogger().handlers:
-    LOG_LEVEL = "INFO"
+    LOG_LEVEL = logging.INFO
 
     # Define formatters
     formatter_console = logging.Formatter(
         "%(asctime)s %(name)-12s %(levelname)-8s %(message)s"
     )
+
     formatter_file = logging.Formatter(
         "%(asctime)s %(name)-12s %(levelname)-8s %(message)s"
     )
+
     formatter_json = CustomJsonFormatter()
 
-    # Create handlers
+    # Console handler
     console_handler = logging.StreamHandler()
     console_handler.setFormatter(formatter_console)
 
+    # Standard file handler
     file_handler = RotatingFileHandler(
-        "./logs/inv.log", maxBytes=1024 * 1024 * 100, backupCount=20
+        LOG_DIR / "inv.log",
+        maxBytes=1024 * 1024 * 10,
+        backupCount=3,
+        encoding="utf-8",
     )
     file_handler.setFormatter(formatter_file)
 
+    # JSON file handler
     custom_logger_handler = RotatingFileHandler(
-        "./logs/errorlog", maxBytes=1024 * 1024 * 100, backupCount=20
+        LOG_DIR / "errorlog",
+        maxBytes=1024 * 1024 * 10,
+        backupCount=3,
+        encoding="utf-8",
     )
     custom_logger_handler.setFormatter(formatter_json)
 
     # Configure root logger
     logging.basicConfig(
-        level=logging.INFO,
-        handlers=[console_handler, file_handler, custom_logger_handler],
+        level=LOG_LEVEL,
+        handlers=[
+            console_handler,
+            file_handler,
+            custom_logger_handler,
+        ],
     )
 
-    # Configure loggers if they need specific settings
-    logger = logging.getLogger(__name__)
-    logger.setLevel(logging.INFO)
-
-    apps_logger = logging.getLogger("apps")
-    apps_logger.setLevel(logging.INFO)
-
-    logging.getLogger("apps").addHandler(console_handler)
-    logging.getLogger("apps").addHandler(custom_logger_handler)
-    logging.getLogger("apps").addHandler(file_handler)
-
-    logging.getLogger("django.server").setLevel(logging.INFO)
-    logging.getLogger("django.server").addHandler(console_handler)
-    logging.getLogger("django.server").addHandler(custom_logger_handler)
-    logging.getLogger("django.server").addHandler(file_handler)
-    
+    # Configure individual loggers
+    logging.getLogger(__name__).setLevel(LOG_LEVEL)
+    logging.getLogger("apps").setLevel(LOG_LEVEL)
+    logging.getLogger("django.server").setLevel(LOG_LEVEL)
