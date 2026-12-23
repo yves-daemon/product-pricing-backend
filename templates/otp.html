@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Time Password (OTP)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 28rem;
+            margin: 2.5rem auto;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            margin-bottom: 1.25rem;
+        }
+        
+        .otp-box {
+            background-color: #eff6ff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .otp-code {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        .text {
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1d4ed8;
+            margin-bottom: 0.75rem;
+        }
+        
+        ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #4b5563;
+            margin-top: 1.5rem;
+        }
+        
+        .team-name {
+            font-weight: 600;
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your One-Time Password (OTP)</h1>
+        <div class="otp-box">
+            <p class="otp-code">OTP: {{otp}}</p>
+        </div>
+        <p class="text">If you did not request this OTP, please ignore this email or contact support immediately.</p>
+        <h2>OTP Safety Tips</h2>
+        <ul>
+            <li>Never share your OTP with anyone, including Ecobot Technologies staff.</li>
+            <li>Use your OTP promptly, as it expires shortly for security.</li>
+            <li>Ensure you're on our official site (prostash.shop) before entering your OTP.</li>
+            <li>Beware of phishing emails or calls requesting your OTP.</li>
+        </ul>
+        <p class="text">For assistance, reach out to our support team at <a href="mailto:info@prostash.dev">info@prostash.dev</a>.</p>
+        <p class="footer">
+            Best Regards,<br>
+            <span class="team-name">Ecobot Technologies Team</span>
+        </p>
+    </div>
+</body>
+</html>
