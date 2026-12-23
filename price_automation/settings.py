@@ -32,7 +32,8 @@ ALLOWED_HOSTS = [
     "product-price-automation-backend.onrender.com",
     "product-pricing.onrender.com",
     "pricebot360.com",
-    "api.pricebot360.com"
+    "api.pricebot360.com",
+    "product-pricing-backend.onrender.com",
 ]
 
 CORS_ALLOWED_ORIGINS = [
